@@ -1,0 +1,36 @@
+# Bağımlılıklar (Dependencies)
+node_modules/
+**/node_modules/
+
+# Ortam Değişkenleri (MongoDB URI, JWT Secret vb. gizli anahtarlar)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+**/.env.*
+
+# Build ve Üretim Çıktıları (Vite & Frontend)
+dist/
+**/dist/
+build/
+**/build/
+.vite/
+**/.vite/
+
+# Log Dosyaları
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# Editör ve İşletim Sistemi Dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

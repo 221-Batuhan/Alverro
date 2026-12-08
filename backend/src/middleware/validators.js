@@ -8,6 +8,12 @@ exports.registerValidation = [
     .withMessage('Name is required')
     .isLength({ min: 2 })
     .withMessage('Name must be at least 2 characters'),
+  body('surname')
+    .trim()
+    .notEmpty()
+    .withMessage('Surname is required')
+    .isLength({ min: 2 })
+    .withMessage('Surname must be at least 2 characters'),
   body('email')
     .trim()
     .notEmpty()

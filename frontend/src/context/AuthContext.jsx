@@ -41,11 +41,12 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const register = async (name, email, password) => {
+  const register = async (name, surname, email, password) => {
     try {
       setError(null);
       const response = await axios.post(`${API_URL}/auth/register`, {
         name,
+        surname,
         email,
         password,
       }, {

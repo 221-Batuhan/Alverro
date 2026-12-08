@@ -24,7 +24,7 @@ exports.register = async (req, res) => {
       });
     }
 
-    const { name, email, password } = req.body;
+    const { name, surname, email, password } = req.body;
 
     // Check if user exists
     const userExists = await User.findOne({ email });
@@ -38,6 +38,7 @@ exports.register = async (req, res) => {
     // Create user
     const user = await User.create({
       name,
+      surname,
       email,
       password,
     });
@@ -46,19 +47,21 @@ exports.register = async (req, res) => {
     const token = generateToken(user._id);
 
     // Set HTTP-only cookie
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
-    });
+    const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
+};
 
+res.cookie('token', token, cookieOptions);
     res.status(201).json({
       success: true,
       token,
       user: {
         id: user._id,
         name: user.name,
+        surname: user.surname,
         email: user.email,
         role: user.role,
       },
@@ -141,6 +144,7 @@ exports.login = async (req, res) => {
       user: {
         id: user._id,
         name: user.name,
+        surname: user.surname,
         email: user.email,
         role: user.role,
       },
@@ -187,6 +191,7 @@ exports.getMe = async (req, res) => {
       user: {
         id: user._id,
         name: user.name,
+        surname: user.surname,
         email: user.email,
         role: user.role,
         addresses: user.addresses,
